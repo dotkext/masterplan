@@ -377,6 +377,17 @@ func handleEvents() {
 			confirmQuit.Open()
 
 		case sdl.EVENT_KEY_DOWN:
+			event := baseEvent.KeyboardEvent()
+
+			// ? works on windows
+			if event.Key == SDLK_ACUTE {
+				activeAccent = STATE_ACUTE
+			}
+
+			if event.Key == SDLK_GRAVE {
+				activeAccent = STATE_GRAVE
+			}
+
 			fallthrough
 		case sdl.EVENT_KEY_UP:
 
@@ -432,6 +443,7 @@ func handleEvents() {
 		case sdl.EVENT_TEXT_EDITING:
 			event := baseEvent.TextEditingEvent()
 
+			// ? works on mac
 			if event.Text == "`" {
 				activeAccent = STATE_GRAVE
 			} else if event.Text == "´" {
@@ -463,7 +475,6 @@ func handleEvents() {
 
 			RefreshRenderTextures()
 			globals.Project.SendMessage(NewMessage(MessageRenderTextureRefresh, nil, nil))
-
 		}
 
 	}
