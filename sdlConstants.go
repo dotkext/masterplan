@@ -42,6 +42,7 @@ const (
 	SDLK_GREATER              = 0x0000003e /**< '>' */
 	SDLK_QUESTION             = 0x0000003f /**< '?' */
 	SDLK_AT                   = 0x00000040 /**< '@' */
+	SDLK_ACUTE                = 0x000000B4 /**< '´' */
 	SDLK_LEFTBRACKET          = 0x0000005b /**< '[' */
 	SDLK_BACKSLASH            = 0x0000005c /**< '\\' */
 	SDLK_RIGHTBRACKET         = 0x0000005d /**< ']' */
